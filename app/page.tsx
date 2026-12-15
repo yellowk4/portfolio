@@ -86,9 +86,14 @@ export default function Home() {
 
       {/* 숫자로 먼저: 실측 수치 → 근거 프로젝트로 연결 */}
       <section aria-labelledby="numbers-heading">
-        <h2 id="numbers-heading" className="sr-only">
-          핵심 수치
-        </h2>
+        <Reveal>
+          <h2
+            id="numbers-heading"
+            className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-faint"
+          >
+            2026년 한 해의 성과
+          </h2>
+        </Reveal>
         <div className="grid gap-4 sm:grid-cols-3">
           {KEY_NUMBERS.map((item, i) => (
             <Reveal key={item.href + item.value} delay={i * 80}>
