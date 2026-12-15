@@ -77,7 +77,23 @@ export default function About() {
       <section>
         <Reveal>
           <h1 className="text-2xl font-bold tracking-tight">About</h1>
-          <p className="mt-5 max-w-2xl text-[0.9375rem] leading-7 text-ink-muted">
+          <figure className="mt-6 max-w-2xl border-l-2 border-accent pl-5">
+            <blockquote className="text-xl font-bold leading-snug tracking-tight">
+              &ldquo;양은 결코 배신하지 않는다.&rdquo;
+            </blockquote>
+            <figcaption className="mt-2 text-xs text-ink-faint">
+              『반복의 쓸모』에서
+            </figcaption>
+            <p className="mt-4 text-[0.9375rem] leading-7 text-ink-muted">
+              반복이 쌓여 사람을 만든다고 믿습니다. 85건의 무인 처리도, 10개
+              저장소의 무사고 전환도 한 번의 영리함이 아니라 쌓아 온 반복에서
+              나왔습니다. 같은 문제를 만나면, 지난번보다 한 단계 높은 구조로
+              다시 풉니다.
+            </p>
+          </figure>
+        </Reveal>
+        <Reveal delay={80}>
+          <p className="mt-8 max-w-2xl text-[0.9375rem] leading-7 text-ink-muted">
             국내 교육 기업에서 사내 어드민의 채팅·게이미피케이션·화상회의 관리
             시스템을 React + TypeScript로 개발하는 프론트엔드 개발자입니다. 기능
             구현과 함께 팀 공통 구조(공통 훅, 상태 관리 패턴, 빌드·배포 체계)
