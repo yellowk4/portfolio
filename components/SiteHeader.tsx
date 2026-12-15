@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
   { href: '/notes', label: 'Notes' },
+  { href: '/study', label: 'Study' },
   { href: '/contact', label: 'Contact' },
 ] as const;
 

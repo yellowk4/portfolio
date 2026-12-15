@@ -100,3 +100,43 @@ export function getNotes(): Note[] {
 export function getNote(slug: string): Note | undefined {
   return getNotes().find((n) => n.slug === slug);
 }
+
+/**
+ * Study: "프론트엔드 데일리 트레이닝" 커리큘럼.
+ * AI가 출제한 84일(12주) 과제를 md 파일(주차당 1개)로 두고,
+ * 사이트는 과제 보기 + 완료 체크 + 한 줄 기록(브라우저 저장) 프로그램을 제공한다.
+ */
+export type StudyDay = {
+  day: number;
+  /** daily: 평일 예제, mini: 토요일 미니 프로젝트, review: 일요일 백지 복습 */
+  kind: 'daily' | 'mini' | 'review';
+  title: string;
+  /** 통과 기준 — 스스로 채점하는 기준 */
+  pass: string;
+};
+
+export type StudyWeek = {
+  slug: string;
+  week: number;
+  title: string;
+  summary: string;
+  days: StudyDay[];
+  body: string;
+};
+
+export function getStudyWeeks(): StudyWeek[] {
+  return readDir('study')
+    .map(({ slug, data, body }) => ({
+      slug,
+      week: Number(data.week ?? 99),
+      title: String(data.title ?? slug),
+      summary: String(data.summary ?? ''),
+      days: (data.days ?? []) as StudyDay[],
+      body,
+    }))
+    .sort((a, b) => a.week - b.week);
+}
+
+export function getStudyWeek(slug: string): StudyWeek | undefined {
+  return getStudyWeeks().find((w) => w.slug === slug);
+}
