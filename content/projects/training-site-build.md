@@ -4,7 +4,7 @@ summary: Figma 시안 기반으로 PC/모바일 메인·로그인 화면 54개 �
 period: 2026.11
 skills: [publishing]
 tags: [Figma, 웹퍼블리싱, 반응형, 픽셀 대조 검증]
-order: 5
+order: 6
 featured: false
 ---
 

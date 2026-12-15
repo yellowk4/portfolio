@@ -4,7 +4,7 @@ summary: 각자 PC에서만 보던 개발 중 화면을 팀원·기획자 누구
 period: 2026.08 ~ 운영 중
 skills: [frontend]
 tags: [개발 인프라, AWS S3/CDN, 자동 배포, 운영 개선]
-order: 6
+order: 7
 featured: false
 ---
 

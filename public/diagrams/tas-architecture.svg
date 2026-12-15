@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="tb" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="tg" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#16a34a"/>
+    </marker>
+    <marker id="tr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#d97706"/>
+    </marker>
+    <marker id="ts" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="560" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="32" y="42" font-size="20" font-weight="700" fill="#0f172a">TAS 전체 아키텍처 — 만드는 자·확인하는 자·고치는 자의 분리</text>
+  <text x="32" y="66" font-size="12.5" fill="#64748b">평상시 일은 사람 없이 흐르고, 사람에게 오는 알림은 "에스컬레이션"과 "최종 검수 요청" 두 종류뿐이다</text>
+
+  <!-- 외부: Jira -->
+  <rect x="36" y="140" width="150" height="80" rx="8" fill="#f1f5f9" stroke="#475569"/>
+  <text x="111" y="172" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Jira</text>
+  <text x="111" y="194" font-size="12" fill="#475569" text-anchor="middle">일감 게시판</text>
+
+  <!-- 맥미니 영역 -->
+  <rect x="230" y="100" width="460" height="372" rx="10" fill="none" stroke="#94a3b8" stroke-dasharray="6 5"/>
+  <text x="250" y="126" font-size="12.5" font-weight="600" fill="#64748b">내 맥미니 — 24시간 로컬 운영 · launchd 15분 순찰</text>
+
+  <rect x="250" y="140" width="190" height="80" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="345" y="166" font-size="13.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">① 오케스트레이터</text>
+  <text x="345" y="186" font-size="11.5" fill="#475569" text-anchor="middle">배정 감지 · 디자인 게이트</text>
+  <text x="345" y="202" font-size="11.5" fill="#475569" text-anchor="middle">라우팅 · 디스패치</text>
+
+  <rect x="480" y="140" width="190" height="80" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="575" y="166" font-size="13.5" font-weight="600" fill="#334155" text-anchor="middle">② 작업 에이전트</text>
+  <text x="575" y="186" font-size="11.5" fill="#64748b" text-anchor="middle">기존 스킬 그대로 호출</text>
+  <text x="575" y="202" font-size="11.5" fill="#64748b" text-anchor="middle">제작 + 자체 검증</text>
+
+  <rect x="480" y="260" width="190" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="575" y="286" font-size="13.5" font-weight="600" fill="#166534" text-anchor="middle">③ 검수 에이전트</text>
+  <text x="575" y="306" font-size="11.5" fill="#166534" text-anchor="middle">읽기 전용 · 별도 세션</text>
+  <text x="575" y="322" font-size="11.5" fill="#166534" text-anchor="middle">합격 / 반려 판정만</text>
+
+  <rect x="250" y="260" width="190" height="80" rx="8" fill="#fff7ed" stroke="#d97706"/>
+  <text x="345" y="286" font-size="13.5" font-weight="600" fill="#9a3412" text-anchor="middle">④ 복구 에이전트</text>
+  <text x="345" y="306" font-size="11.5" fill="#9a3412" text-anchor="middle">원인 4분류 · 처방 사전</text>
+  <text x="345" y="322" font-size="11.5" fill="#9a3412" text-anchor="middle">재실행은 1회 한도</text>
+
+  <rect x="250" y="384" width="190" height="68" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="345" y="410" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">⑤ 셀프 모니터링</text>
+  <text x="345" y="430" font-size="11.5" fill="#64748b" text-anchor="middle">하트비트 + 데드맨 스위치</text>
+
+  <rect x="480" y="384" width="190" height="68" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="575" y="410" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">⑥ 상태 API + DB</text>
+  <text x="575" y="430" font-size="11.5" fill="#64748b" text-anchor="middle">작업 이력 · 큐 · 로그</text>
+
+  <!-- 내 손 -->
+  <rect x="760" y="140" width="186" height="84" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="853" y="168" font-size="13.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">PC: PWA 대시보드</text>
+  <text x="853" y="188" font-size="11.5" fill="#475569" text-anchor="middle">localhost 전용</text>
+  <text x="853" y="204" font-size="11.5" fill="#475569" text-anchor="middle">[승인] [재실행] 버튼</text>
+
+  <rect x="760" y="262" width="186" height="92" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="853" y="290" font-size="13.5" font-weight="600" fill="#334155" text-anchor="middle">폰: Slack 알림</text>
+  <text x="853" y="310" font-size="11.5" fill="#64748b" text-anchor="middle">+ Claude Remote Control</text>
+  <text x="853" y="326" font-size="11.5" fill="#64748b" text-anchor="middle">대화로 승인·재실행 지시</text>
+  <text x="853" y="342" font-size="11.5" fill="#64748b" text-anchor="middle">(터널링 도구 없음)</text>
+
+  <rect x="760" y="392" width="186" height="80" rx="8" fill="#f1f5f9" stroke="#475569"/>
+  <text x="853" y="420" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="middle">제작물 저장소</text>
+  <text x="853" y="440" font-size="11.5" fill="#475569" text-anchor="middle">합격 시에만 커밋·푸시</text>
+  <text x="853" y="456" font-size="11.5" fill="#475569" text-anchor="middle">(기존 사내 저장소 그대로)</text>
+
+  <!-- 흐름 -->
+  <line x1="186" y1="180" x2="244" y2="180" stroke="#2563eb" stroke-width="1.8" marker-end="url(#tb)"/>
+  <text x="215" y="170" font-size="11" fill="#1e3a8a" text-anchor="middle">일감 조회</text>
+
+  <line x1="440" y1="180" x2="474" y2="180" stroke="#2563eb" stroke-width="1.8" marker-end="url(#tb)"/>
+
+  <line x1="575" y1="220" x2="575" y2="254" stroke="#2563eb" stroke-width="1.8" marker-end="url(#tb)"/>
+  <text x="608" y="242" font-size="11" fill="#475569" text-anchor="middle">산출물</text>
+
+  <line x1="474" y1="300" x2="446" y2="300" stroke="#d97706" stroke-width="1.8" marker-end="url(#tr)"/>
+  <text x="460" y="290" font-size="11" fill="#9a3412" text-anchor="middle">반려</text>
+
+  <line x1="400" y1="254" x2="490" y2="226" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#tr)"/>
+  <text x="430" y="234" font-size="11" fill="#9a3412" text-anchor="middle">1회 재실행</text>
+
+  <path d="M 670 320 C 720 340 730 400 754 418" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#tg)"/>
+  <text x="712" y="368" font-size="11" fill="#166534" text-anchor="middle">합격</text>
+
+  <path d="M 670 404 C 716 380 726 240 754 196" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#tb)"/>
+  <text x="733" y="256" font-size="11" fill="#1e3a8a" text-anchor="middle">상태</text>
+
+  <path d="M 345 340 C 345 500 700 520 790 358" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#tr)"/>
+  <text x="548" y="506" font-size="11.5" fill="#9a3412" text-anchor="middle">해결 못 한 실패만 에스컬레이션 — 원인 요약 + 사람이 할 일</text>
+
+  <text x="32" y="540" font-size="12" fill="#64748b">한 세션이 만들고 스스로 합격 주는 "셀프 검수"를 막기 위해 작업·검수·복구를 별도 세션으로 분리, 검수는 쓰기 권한이 없다</text>
+</svg>
