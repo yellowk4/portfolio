@@ -22,6 +22,28 @@ const STRENGTHS = [
   },
 ] as const;
 
+/** 10초 스캔용 숫자 경로: 수치 → 해당 프로젝트 상세로 바로 연결 */
+const KEY_NUMBERS = [
+  {
+    value: '85건',
+    label: '이메일 제작 무인 처리',
+    detail: '자동 성공률 82% · 평균 9분 11초',
+    href: '/projects/auto-email',
+  },
+  {
+    value: '10개 저장소',
+    label: 'Gulp → Vite 무사고 전환',
+    detail: '산출물 재귀 diff 0 검증 게이트',
+    href: '/projects/vite-migration',
+  },
+  {
+    value: '커밋 97건',
+    label: '자동화 스킬로 처리',
+    detail: '5개 저장소 · 비정상 종료 0건',
+    href: '/projects/jira-ui-skill',
+  },
+] as const;
+
 export default function Home() {
   const featured = getProjects().filter((p) => p.featured);
   const latestNotes = getNotes().slice(0, 2);
@@ -60,6 +82,32 @@ export default function Home() {
             </Link>
           </div>
         </Reveal>
+      </section>
+
+      {/* 숫자로 먼저: 실측 수치 → 근거 프로젝트로 연결 */}
+      <section aria-labelledby="numbers-heading">
+        <h2 id="numbers-heading" className="sr-only">
+          핵심 수치
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {KEY_NUMBERS.map((item, i) => (
+            <Reveal key={item.href + item.value} delay={i * 80}>
+              <Link
+                href={item.href}
+                className="group block h-full rounded-xl border border-line p-5 transition-colors hover:border-ink-faint"
+              >
+                <p className="text-2xl font-bold tracking-tight transition-colors group-hover:text-accent">
+                  {item.value}
+                </p>
+                <p className="mt-1 text-sm font-medium">{item.label}</p>
+                <p className="mt-1 text-xs text-ink-muted">{item.detail}</p>
+                <p className="mt-3 text-xs text-ink-faint transition-colors group-hover:text-accent">
+                  근거 보기 →
+                </p>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* 3축 역량 */}
