@@ -20,7 +20,13 @@ export default function Markdown({ children }: { children: string }) {
           img: ({ src, alt }) => (
             <span className="my-6 block">
               <img
-                src={typeof src === 'string' ? src : undefined}
+                // GitHub Pages처럼 사이트가 /portfolio 아래에 배포되면
+                // 마크다운에 적은 /diagrams/... 앞에 그 경로를 붙여 준다
+                src={
+                  typeof src === 'string'
+                    ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${src}`
+                    : undefined
+                }
                 alt={alt ?? ''}
                 loading="lazy"
                 className="w-full rounded-lg border border-line bg-white p-2 sm:p-3"
