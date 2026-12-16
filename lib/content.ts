@@ -124,6 +124,34 @@ export type StudyWeek = {
   body: string;
 };
 
+/**
+ * 날짜별 문제 상세: content/study/days/day-NN.md 한 파일이 문제 하나.
+ * 본문에 문제 설명·요구사항·예시·힌트를 담는다 (코딩테스트 연습 문제 형식).
+ */
+export type StudyDayDetail = StudyDay & {
+  /** 이 문제가 속한 주차 번호 → week-NN slug로 연결 */
+  week: number;
+  /** 문제 본문 (마크다운) */
+  body: string;
+};
+
+export function getStudyDayDetails(): StudyDayDetail[] {
+  return readDir('study/days')
+    .map(({ data, body }) => ({
+      day: Number(data.day ?? 0),
+      week: Number(data.week ?? 0),
+      kind: (data.kind ?? 'daily') as StudyDay['kind'],
+      title: String(data.title ?? ''),
+      pass: String(data.pass ?? ''),
+      body,
+    }))
+    .sort((a, b) => a.day - b.day);
+}
+
+export function getStudyDayDetail(day: number): StudyDayDetail | undefined {
+  return getStudyDayDetails().find((d) => d.day === day);
+}
+
 export function getStudyWeeks(): StudyWeek[] {
   return readDir('study')
     .map(({ slug, data, body }) => ({

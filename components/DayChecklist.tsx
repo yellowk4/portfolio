@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import type { StudyDay } from '@/lib/content';
 import { readWeekRecord, type WeekRecord } from '@/components/StudyProgress';
 
@@ -114,6 +115,12 @@ export default function DayChecklist({ slug, days }: { slug: string; days: Study
                   <p className="mt-1.5 text-sm text-ink-muted">
                     <span className="text-ink-faint">통과 기준</span> — {d.pass}
                   </p>
+                  <Link
+                    href={`/study/day/${d.day}`}
+                    className="mt-2 inline-block text-sm font-medium text-accent transition-opacity hover:opacity-80"
+                  >
+                    문제 보기 →
+                  </Link>
                   {done && (
                     <input
                       type="text"
