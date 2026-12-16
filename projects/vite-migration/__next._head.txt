@@ -3,6 +3,6 @@
 4:I[97367,["/portfolio/_next/static/chunks/ff1a16fafef87110.js","/portfolio/_next/static/chunks/247eb132b7f7b574.js"],"MetadataBoundary"]
 5:"$Sreact.suspense"
 7:I[27201,["/portfolio/_next/static/chunks/ff1a16fafef87110.js","/portfolio/_next/static/chunks/247eb132b7f7b574.js"],"IconMark"]
-0:{"buildId":"6iphYaZccjlLRU1SjAZ1b","rsc":["$","$1","h",{"children":[null,["$","$L2",null,{"children":"$@3"}],["$","div",null,{"hidden":true,"children":["$","$L4",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":"$@6"}]}]}],null]}],"loading":null,"isPartial":false}
+0:{"buildId":"U4JL989RjxY82ydfB6grh","rsc":["$","$1","h",{"children":[null,["$","$L2",null,{"children":"$@3"}],["$","div",null,{"hidden":true,"children":["$","$L4",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":"$@6"}]}]}],null]}],"loading":null,"isPartial":false}
 3:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 6:[["$","title","0",{"children":"10개 저장소 빌드 시스템 Gulp → Vite 전환 — 김영훈"}],["$","meta","1",{"name":"description","content":"전환 전후 빌드 산출물이 1바이트도 다르지 않은지(재귀 diff 0)를 자동 검증하는 게이트부터 만들었다. 게이트를 통과한 저장소만 Gulp를 제거해, 10개 저장소 전체를 서비스 영향 사고 0건으로 전환."}],["$","link","2",{"rel":"icon","href":"/portfolio/favicon.ico?favicon.0b3bf435.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L7","3",{}]]
