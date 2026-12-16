@@ -13,8 +13,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    // data-theme을 아래 스크립트가 렌더 전에 붙이므로, 서버가 모르는 속성 차이를 React가 문제 삼지 않게 한다
+    <html lang="ko" suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
+        {/* 저장된 테마 선택을 첫 화면이 그려지기 전에 적용한다 — 새로고침 시 번쩍임(엉뚱한 테마가 잠깐 보임) 방지.
+            선택이 없으면 아무것도 하지 않아 CSS의 OS 설정(prefers-color-scheme)이 그대로 적용된다 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();",
+          }}
+        />
         {/* 키보드 사용자가 Tab 한 번으로 메뉴를 건너뛰고 본문으로 갈 수 있는 숨김 링크 */}
         <a
           href="#main"

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home' },
@@ -31,8 +32,9 @@ export default function SiteHeader() {
         >
           YH<span className="text-accent">.</span>
         </Link>
-        <nav aria-label="주 메뉴">
-          <ul className="flex items-center gap-1">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="주 메뉴">
+            <ul className="flex items-center gap-1">
             {NAV_ITEMS.map(({ href, label }) => {
               const active = isActive(href);
               return (
@@ -51,8 +53,10 @@ export default function SiteHeader() {
                 </li>
               );
             })}
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

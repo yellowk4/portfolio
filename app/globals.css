@@ -20,15 +20,36 @@
   --color-accent-soft: #eff4ff; /* 포인트 컬러의 옅은 배경 */
 }
 
-/* 다크 모드: OS 설정(prefers-color-scheme)을 따라 토큰 값만 바꾼다.
-   클래스 토글 없이 변수 교체만으로 전체 화면이 바뀌는 구조. */
+/* 다크 모드: 토큰 값 교체만으로 전체 화면이 바뀌는 구조.
+   두 경로로 적용된다 — ① 사용자가 헤더 토글로 다크를 고른 경우(data-theme="dark"),
+   ② 아무것도 고르지 않았고 OS가 다크인 경우(아래 @media 블록).
+   값을 바꿀 때는 두 블록을 똑같이 고쳐야 한다. JS가 꺼진 환경에서도
+   ②가 동작하도록 일부러 중복해 두었다. */
+:root {
+  color-scheme: light; /* 스크롤바·폼 요소 기본색을 테마와 맞춘다 */
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-surface: #141412;
+  --color-surface-raised: #1f1f1c;
+  --color-ink: #ebebe6;
+  --color-ink-muted: #9c9c94;
+  --color-ink-faint: #8a8a82; /* 카드 배경 위에서도 명암 대비 4.5:1 충족 */
+  --color-line: #2c2c28;
+  --color-accent: #7aa2ff;
+  --color-accent-soft: #1c2638;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  /* 사용자가 라이트를 명시한 경우는 제외하고 OS 다크를 따른다 */
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
     --color-surface: #141412;
     --color-surface-raised: #1f1f1c;
     --color-ink: #ebebe6;
     --color-ink-muted: #9c9c94;
-    --color-ink-faint: #8a8a82; /* 카드 배경 위에서도 명암 대비 4.5:1 충족 */
+    --color-ink-faint: #8a8a82;
     --color-line: #2c2c28;
     --color-accent: #7aa2ff;
     --color-accent-soft: #1c2638;
