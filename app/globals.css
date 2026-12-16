@@ -14,7 +14,7 @@
   --color-surface-raised: #f4f4f2; /* 카드·코드블록 배경 */
   --color-ink: #1a1a18; /* 본문 글자 */
   --color-ink-muted: #6b6b66; /* 보조 글자 (날짜, 요약 등) */
-  --color-ink-faint: #a3a39c; /* 더 흐린 글자 (라벨, 푸터) */
+  --color-ink-faint: #6f6f69; /* 더 흐린 글자 (라벨, 푸터) — 작은 글씨에도 쓰므로 카드 배경 위에서도 명암 대비 4.5:1을 넘는 값 */
   --color-line: #e5e5e1; /* 구분선, 테두리 */
   --color-accent: #2563eb; /* 포인트 컬러 (링크, 강조) 1개만 사용 */
   --color-accent-soft: #eff4ff; /* 포인트 컬러의 옅은 배경 */
@@ -28,7 +28,7 @@
     --color-surface-raised: #1f1f1c;
     --color-ink: #ebebe6;
     --color-ink-muted: #9c9c94;
-    --color-ink-faint: #6b6b64;
+    --color-ink-faint: #8a8a82; /* 카드 배경 위에서도 명암 대비 4.5:1 충족 */
     --color-line: #2c2c28;
     --color-accent: #7aa2ff;
     --color-accent-soft: #1c2638;

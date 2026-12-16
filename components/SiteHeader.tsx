@@ -27,7 +27,7 @@ export default function SiteHeader() {
         <Link
           href="/"
           className="text-sm font-semibold tracking-tight"
-          aria-label="홈으로 이동"
+          aria-label="YH. 홈으로 이동"
         >
           YH<span className="text-accent">.</span>
         </Link>
