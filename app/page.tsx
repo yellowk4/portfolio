@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import ProjectCard from '@/components/ProjectCard';
-import { getProjects, getNotes } from '@/lib/content';
+import TodayTask from '@/components/TodayTask';
+import { getProjects, getNotes, getStudyDayDetails } from '@/lib/content';
 
 /** 홈의 3축 역량 소개. 내용은 이력서의 사실 기반 성과에서 발췌 */
 const STRENGTHS = [
@@ -47,6 +48,13 @@ const KEY_NUMBERS = [
 export default function Home() {
   const featured = getProjects().filter((p) => p.featured);
   const latestNotes = getNotes().slice(0, 2);
+  // 오늘의 과제 바로가기에 필요한 최소 정보만 추린다 (본문까지 내려보내면 홈 HTML이 불필요하게 커진다)
+  const studyDays = getStudyDayDetails().map(({ day, week, title, kind }) => ({
+    day,
+    week,
+    title,
+    kind,
+  }));
 
   return (
     <div className="space-y-20">
@@ -81,6 +89,13 @@ export default function Home() {
               소개
             </Link>
           </div>
+        </Reveal>
+      </section>
+
+      {/* Study 오늘의 과제 바로가기: 완료 체크(localStorage)를 읽어 다음에 풀 문제로 연결 */}
+      <section aria-label="Study 오늘의 과제">
+        <Reveal>
+          <TodayTask days={studyDays} />
         </Reveal>
       </section>
 
